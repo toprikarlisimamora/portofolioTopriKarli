@@ -1,0 +1,476 @@
+:root{
+    --bg-dark: #0d1117;
+    --bg-darker: #090c10;
+    --bg-card: #161b22;
+    --accent: #00d4ff;
+    --accent2: #7b2ff7;
+    --text-light: #e6edf3;
+    --text-muted: #8b949e;
+  }
+
+  * { box-sizing: border-box; }
+
+  body{
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ===== Background animasi partikel sederhana ===== */
+  #bg-canvas{
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    z-index:-1;
+    background: radial-gradient(circle at 20% 20%, #131a2480, transparent 40%),
+                radial-gradient(circle at 80% 80%, #2a0f4a80, transparent 40%),
+                var(--bg-dark);
+  }
+
+  /* ===== Navbar ===== */
+  .navbar{
+    background: rgba(13,17,23,0.85) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s ease;
+  }
+  .navbar-brand{
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent) !important;
+  }
+  .navbar-brand span{ color: var(--text-light); }
+  .nav-link{
+    color: var(--text-light) !important;
+    font-weight: 500;
+    margin: 0 8px;
+    position: relative;
+    transition: color .3s;
+  }
+  .nav-link::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-4px;
+    width:0; height:2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width .3s;
+  }
+  .nav-link:hover::after, .nav-link.active::after{ width:100%; }
+  .nav-link:hover, .nav-link.active{ color: var(--accent) !important; }
+
+  section{ padding: 110px 0 80px; position:relative; }
+
+  .section-title{
+    font-weight: 800;
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display:inline-block;
+  }
+  .section-sub{
+    color: var(--text-muted);
+    margin-bottom: 50px;
+  }
+
+  /* ===== Hero / Beranda ===== */
+  #beranda{
+    min-height: 100vh;
+    display:flex;
+    align-items:center;
+    padding-top: 80px;
+  }
+  .profile-photo-wrap{
+    width: 280px;
+    height: 280px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .profile-photo-wrap::before{
+    content:'';
+    position:absolute;
+    inset:-8px;
+    border-radius:50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    animation: spin 6s linear infinite;
+    z-index:0;
+  }
+  @keyframes spin{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  .profile-photo{
+    width:100%; height:100%;
+    border-radius:50%;
+    object-fit: cover;
+    border: 5px solid var(--bg-dark);
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 40px rgba(0,212,255,0.25);
+  }
+  .badge-status{
+    background: rgba(0,212,255,0.12);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .typing-text{
+    color: var(--accent2);
+    font-weight: 600;
+  }
+  .btn-gradient{
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 30px;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .btn-gradient:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(123,47,247,0.4);
+    color:#fff;
+  }
+  .btn-outline-light{
+    border-radius: 30px;
+    padding: 12px 30px;
+    font-weight: 600;
+  }
+  .scroll-down{
+    position:absolute;
+    bottom: 30px; left:50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce{
+    0%,20%,50%,80%,100%{transform: translate(-50%,0);}
+    40%{transform: translate(-50%,-12px);}
+    60%{transform: translate(-50%,-6px);}
+  }
+
+  /* ===== Tentang Saya ===== */
+  .info-card{
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 25px;
+    height: 100%;
+    transition: transform .3s, border-color .3s;
+  }
+  .info-card:hover{
+    transform: translateY(-6px);
+    border-color: var(--accent);
+  }
+  .info-card i{ color: var(--accent); font-size: 1.6rem; }
+
+  /* ===== Card bergambar (Usia / Agama / Suku) ===== */
+  .info-img-card{
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    padding-bottom: 55px;
+    transition: transform .35s, border-color .3s, box-shadow .35s;
+  }
+  .info-img-card:hover{
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 18px 40px rgba(0,212,255,0.15);
+  }
+  .info-img-card .info-img{
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.85);
+    transition: filter .3s, transform .5s;
+  }
+  .info-img-card:hover .info-img{
+    filter: brightness(1);
+    transform: scale(1.05);
+  }
+  .info-img-card .info-icon{
+    position: absolute;
+    left: 50%;
+    top: 260px;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--accent);
+    box-shadow: 0 0 20px rgba(0,212,255,0.35);
+    z-index: 2;
+  }
+  .info-img-card .info-text{
+    text-align: center;
+    padding-top: 38px;
+  }
+  .info-img-card .info-label{
+    display: block;
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .info-img-card .info-value{
+    font-weight: 800;
+    color: var(--text-light);
+    margin-bottom: 0;
+    font-size: 1.4rem;
+  }
+
+  /* Timeline pendidikan */
+  .timeline{
+    position: relative;
+    margin-left: 10px;
+    padding-left: 30px;
+    border-left: 3px solid rgba(0,212,255,0.25);
+  }
+  .timeline-item{
+    position: relative;
+    margin-bottom: 35px;
+  }
+  .timeline-item::before{
+    content:'';
+    position: absolute;
+    left: -39px;
+    top: 4px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--bg-dark);
+    border: 3px solid var(--accent);
+  }
+  .timeline-item .badge-year{
+    background: rgba(123,47,247,0.15);
+    color: var(--accent2);
+    border: 1px solid var(--accent2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .timeline-item h5{ margin-top: 8px; font-weight:700; }
+  .timeline-item p{ color: var(--text-muted); margin-bottom:0; }
+
+  /* Sertifikat */
+  .cert-card{
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform .35s, box-shadow .35s;
+    cursor: pointer;
+  }
+  .cert-card:hover{
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0,212,255,0.15);
+  }
+  .cert-card img{
+    width:100%; height: 180px; object-fit: cover;
+    filter: brightness(0.85);
+    transition: filter .3s;
+  }
+  .cert-card:hover img{ filter: brightness(1); }
+  .cert-card .cert-body{ padding: 18px; }
+
+  /* ===== Keahlian ===== */
+  .skill-card{
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    padding: 28px 22px;
+    text-align: center;
+    height: 100%;
+    transition: transform .35s, border-color .3s;
+  }
+  .skill-card:hover{
+    transform: translateY(-8px);
+    border-color: var(--accent);
+  }
+  .skill-icon{ font-size: 2.6rem; margin-bottom: 15px; }
+  .progress{
+    height: 10px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    margin-top: 14px;
+  }
+  .progress-bar{
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%;
+    transition: width 1.6s ease;
+  }
+  .skill-percent{
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    display:block;
+  }
+
+  /* Proyek */
+  .project-card{
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    overflow:hidden;
+    cursor: pointer;
+    transition: transform .35s, box-shadow .35s;
+    height: 100%;
+  }
+  .project-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(123,47,247,0.2);
+  }
+  .project-card .project-thumb{
+    height: 190px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 3rem;
+    background: linear-gradient(135deg, rgba(0,212,255,0.12), rgba(123,47,247,0.12));
+    color: var(--accent);
+  }
+  .project-card .project-body{ padding: 20px; }
+  .project-card .project-body h5{ font-weight:700; }
+  .project-card .project-body p{ color: var(--text-muted); font-size: .92rem; }
+  .tag-pill{
+    display:inline-block;
+    background: rgba(0,212,255,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    padding: 3px 12px;
+    margin: 3px 4px 0 0;
+  }
+
+  /* Modal kustom */
+  .modal-content{
+    background: var(--bg-card);
+    color: var(--text-light);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+  }
+  .modal-header{ border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .modal-footer{ border-top: 1px solid rgba(255,255,255,0.08); }
+  .btn-close{ filter: invert(1); }
+
+  /* ===== Kontak ===== */
+  .contact-card{
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px;
+    text-align:center;
+    transition: transform .3s, border-color .3s;
+    text-decoration:none;
+    color: var(--text-light);
+    display:block;
+    height: 100%;
+  }
+  .contact-card:hover{
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .contact-card i{
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+    display:block;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color: transparent;
+  }
+  .contact-card small{ color: var(--text-muted); display:block; margin-top:4px;}
+
+  footer{
+    background: var(--bg-darker);
+    color: var(--text-muted);
+    text-align:center;
+    padding: 25px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Back to top */
+  #backToTop{
+    position: fixed;
+    bottom: 25px; right: 25px;
+    width: 48px; height:48px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color:#fff;
+    border:none;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+    z-index: 999;
+    box-shadow: 0 6px 18px rgba(0,0,0,.4);
+  }
+
+  @media (max-width: 768px){
+    .section-title{ font-size: 1.9rem; }
+    .profile-photo-wrap{ width: 200px; height:200px; }
+  }
+  /* ===== Lightbox Fullscreen Foto Sertifikat ===== */
+  .lightbox{
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 10, 0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity .3s ease;
+    cursor: zoom-out;
+  }
+  .lightbox.active{
+    display: flex;
+    opacity: 1;
+  }
+  .lightbox-img{
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 12px;
+    box-shadow: 0 0 60px rgba(0,212,255,0.25);
+    transform: scale(0.9);
+    transition: transform .3s ease;
+    cursor: default;
+  }
+  .lightbox.active .lightbox-img{
+    transform: scale(1);
+  }
+  .lightbox-close{
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 2.4rem;
+    color: var(--text-light);
+    cursor: pointer;
+    line-height: 1;
+    transition: color .3s, transform .3s;
+    z-index: 2001;
+  }
+  .lightbox-close:hover{
+    color: var(--accent);
+    transform: rotate(90deg);
+  }
